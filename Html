@@ -1,0 +1,187 @@
+DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeTales — Stories that touch your vibe</title>
+  <meta name="description" content="VibeTales — Mixed narration: horror, love, motivation, facts & real-life stories. Listen, feel, imagine." />
+  <meta property="og:title" content="VibeTales" />
+  <meta property="og:description" content="Daily narrated stories: horror, love, motivation, facts & real-life incidents." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/og-image.png" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+    :root{
+      --bg:#0b0b0d; --card:#0f0f13; --muted:#9aa0a6; --accent:#a259ff; --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#07070a 0%, #0b0b0d 100%);color:#e8eef6;}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#4f7bff);display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff}
+    h1{font-size:18px;margin:0}
+    .tag{font-size:12px;color:var(--muted)}
+    main{max-width:1100px;margin:28px auto;padding:0 18px}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .hero-card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+    .hero h2{margin:0 0 8px 0;font-size:22px}
+    .search{margin-top:10px}
+    .search input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit}
+    .sidebar{background:linear-gradient(180deg, rgba(162,89,255,0.08), rgba(80,120,255,0.04));padding:18px;border-radius:var(--radius);height:max-content}
+    .section-title{font-size:14px;color:var(--muted);margin-bottom:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);}
+    .card h3{margin:0 0 8px 0;color:var(--accent);font-size:16px}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:10px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+    footer{max-width:1100px;margin:30px auto;padding:18px;color:var(--muted);text-align:center}
+    @media(max-width:900px){.hero{grid-template-columns:1fr} .sidebar{order:2}}
+    /* Audio player simple styling */
+    .player{display:flex;gap:12px;align-items:center;padding:10px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    .player audio{width:100%}
+    /* small admin note */
+    .admin{font-size:13px;color:#cbd5e1;margin-top:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">VT</div>
+      <div>
+        <h1>VibeTales</h1>
+        <div class="tag">Stories that touch your vibe</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#stories" style="color:var(--muted);text-decoration:none;margin-right:12px">Stories</a>
+      <a href="#about" style="color:var(--muted);text-decoration:none;margin-right:12px">About</a>
+      <a href="#contact" style="color:var(--muted);text-decoration:none">Contact</a>
+    </nav>
+  </header>  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h2>Latest from VibeTales</h2>
+        <p class="meta">Daily narrations: horror, love, motivation, facts & real-life stories — short, crisp & voice-first.</p><div class="search">
+      <input id="search" placeholder="Search stories, tags or keywords..." />
+    </div>
+
+    <div id="stories" class="grid" aria-live="polite">
+      <!-- Story cards will be inserted by JS -->
+    </div>
+
+  </div>
+
+  <aside class="sidebar">
+    <div class="section-title">About VibeTales</div>
+    <p style="margin:0 0 12px 0">VibeTales shares narrated micro-stories for your mind & heart. Listen, feel, and share the vibe.</p>
+    <div class="section-title">Quick Actions</div>
+    <a class="btn" href="/upload-guide.html">How to Submit Stories</a>
+
+    <div class="section-title" style="margin-top:18px">Support</div>
+    <p style="margin:0 0 12px 0">If you enjoy our stories — support us:</p>
+    <a class="btn" href="#">Buy Me a Coffee</a>
+
+    <div class="section-title" style="margin-top:18px">Featured Audio</div>
+    <div class="player">
+      <audio id="featured-audio" controls src="assets/audio/room_no_windows.mp3">Your browser does not support audio</audio>
+    </div>
+
+    <div class="admin">Admin tip: to add a story, create a new JSON entry in <code>stories.json</code> and an MP3 in <code>/assets/audio/</code>.</div>
+
+  </aside>
+</section>
+
+<section style="margin-top:28px">
+  <h2 style="margin:0 0 6px 0">Popular Tags</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+    <span style="background:rgba(162,89,255,0.12);padding:6px 10px;border-radius:999px;color:var(--accent)">#horror</span>
+    <span style="background:rgba(80,120,255,0.06);padding:6px 10px;border-radius:999px;color:#63b3ff">#motivation</span>
+    <span style="background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;color:var(--muted)">#love</span>
+    <span style="background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;color:var(--muted)">#real</span>
+    <span style="background:rgba(255,255,255,0.02);padding:6px 10px;border-radius:999px;color:var(--muted)">#facts</span>
+  </div>
+</section>
+
+  </main>  <footer>
+    © 2025 VibeTalesStories.com — Narrated stories daily • Contact: contact@vibetalesstories.com
+  </footer>  <script>
+    // Sample stories data; when hosting, move to stories.json and fetch to keep HTML clean.
+    const STORIES = [
+      {
+        id: 'room_no_windows',
+        title: 'The Room With No Windows',
+        excerpt: 'People say… every house has a room you should never enter. But Rohan didn’t believe in stories.',
+        tags: ['horror'],
+        duration: '01:05',
+        audio: 'assets/audio/room_no_windows.mp3'
+      },
+      {id:'she_loved_him',title:'She Loved Him… But Destiny Didn\'t',excerpt:'She waited every day for a message that never came.',tags:['love'],duration:'00:52',audio:'assets/audio/she_loved_him.mp3'},
+      {id:'if_you_feel_lost',title:'If You Feel Lost, Listen to This.',excerpt:'Short motivation for the lost and tired.',tags:['motivation'],duration:'01:10',audio:'assets/audio/if_you_feel_lost.mp3'},
+      {id:'brain_2_5m',title:'How Much Can The Human Brain Store?',excerpt:'A quick fact story about the human brain and memory.',tags:['facts'],duration:'00:48',audio:'assets/audio/brain_2_5m.mp3'},
+      {id:'student_streetlights',title:'The Student Who Studied Under Streetlights',excerpt:'A real-life tale of struggle and victory.',tags:['real'],duration:'01:20',audio:'assets/audio/student_streetlights.mp3'}
+    ];
+
+    const storiesContainer = document.getElementById('stories');
+    const searchInput = document.getElementById('search');
+
+    function makeCard(s){
+      const el = document.createElement('div'); el.className='card';
+      el.innerHTML = `
+        <h3>${s.title}</h3>
+        <div class="meta">${s.tags.join(' • ')} • ${s.duration}</div>
+        <p style="margin:0 0 10px 0">${s.excerpt}</p>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="btn" href="#" onclick="playStory('${s.id}');return false">Play</a>
+          <a style="font-size:13px;color:var(--muted);text-decoration:none" href="#" onclick="shareStory('${s.id}');return false">Share</a>
+        </div>
+      `;
+      return el;
+    }
+
+    function render(list){
+      storiesContainer.innerHTML='';
+      if(list.length===0) storiesContainer.innerHTML = '<div style="color:var(--muted)">No stories found.</div>';
+      list.forEach(s=>storiesContainer.appendChild(makeCard(s)));
+    }
+
+    function playStory(id){
+      const s = STORIES.find(x=>x.id===id);
+      if(!s) return;
+      // open a simple player modal (browser prompt fallback)
+      const audio = document.createElement('audio'); audio.src = s.audio; audio.controls = true; audio.autoplay = true; audio.style.width='100%';
+      const modal = document.createElement('div'); modal.style.position='fixed';modal.style.left=0;modal.style.top=0;modal.style.right=0;modal.style.bottom=0;modal.style.display='flex';modal.style.alignItems='center';modal.style.justifyContent='center';modal.style.background='rgba(0,0,0,0.6)';
+      const box = document.createElement('div'); box.style.width='min(720px,95%)';box.style.padding='20px';box.style.background='#0f1114';box.style.borderRadius='12px';box.appendChild(document.createElement('h3')).innerText = s.title;
+      box.appendChild(document.createElement('p')).innerText = s.excerpt;
+      box.appendChild(audio);
+      const close = document.createElement('button'); close.innerText='Close'; close.className='btn'; close.style.marginTop='12px'; close.onclick = ()=>document.body.removeChild(modal);
+      box.appendChild(close);
+      modal.appendChild(box); document.body.appendChild(modal);
+    }
+
+    function shareStory(id){
+      const s = STORIES.find(x=>x.id===id);
+      if(navigator.share){
+        navigator.share({title:s.title,text:s.excerpt,url:location.href + '#'+id}).catch(()=>{});
+      } else {
+        prompt('Copy link', location.href + '#'+id);
+      }
+    }
+
+    searchInput.addEventListener('input', ()=>{
+      const q = searchInput.value.trim().toLowerCase();
+      if(!q) render(STORIES);
+      else render(STORIES.filter(s=> (s.title+s.excerpt+(s.tags||[]).join(' ')).toLowerCase().includes(q)));
+    });
+
+    // initial render
+    render(STORIES);
+
+    // Quick deep-link open when URL has #id
+    window.addEventListener('load', ()=>{
+      if(location.hash) {
+        const id = location.hash.substring(1);
+        setTimeout(()=>playStory(id),500);
+      }
+   --></body>
+</html>
